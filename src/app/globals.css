@@ -1,26 +1,128 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --geo-bg-primary: #0a0a0f;
+  --geo-bg-secondary: #12121a;
+  --geo-bg-panel: #16161e;
+  --geo-border: #2a2a3a;
+  --geo-border-active: #3a3a5a;
+  --geo-text-primary: #e0e0e8;
+  --geo-text-secondary: #8888a0;
+  --geo-text-muted: #555570;
+  --geo-accent-blue: #4a9eff;
+  --geo-accent-green: #00d672;
+  --geo-accent-red: #ff4a4a;
+  --geo-accent-yellow: #ffd644;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-geo-bg-primary: var(--geo-bg-primary);
+  --color-geo-bg-secondary: var(--geo-bg-secondary);
+  --color-geo-bg-panel: var(--geo-bg-panel);
+  --color-geo-border: var(--geo-border);
+  --color-geo-border-active: var(--geo-border-active);
+  --color-geo-text-primary: var(--geo-text-primary);
+  --color-geo-text-secondary: var(--geo-text-secondary);
+  --color-geo-text-muted: var(--geo-text-muted);
+  --color-geo-accent-blue: var(--geo-accent-blue);
+  --color-geo-accent-green: var(--geo-accent-green);
+  --color-geo-accent-red: var(--geo-accent-red);
+  --color-geo-accent-yellow: var(--geo-accent-yellow);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--geo-bg-primary);
+  color: var(--geo-text-primary);
+  font-family: var(--font-mono), monospace;
+  overflow: hidden;
+}
+
+/* react-grid-layout required styles */
+.react-grid-layout {
+  position: relative;
+  transition: height 200ms ease;
+}
+
+.react-grid-item {
+  transition: all 200ms ease;
+  transition-property: left, top, width, height;
+}
+
+.react-grid-item.cssTransforms {
+  transition-property: transform, width, height;
+}
+
+.react-grid-item.resizing {
+  z-index: 1;
+  will-change: width, height;
+}
+
+.react-grid-item.react-draggable-dragging {
+  transition: none;
+  z-index: 3;
+  will-change: transform;
+}
+
+.react-grid-placeholder {
+  background: var(--geo-accent-blue);
+  opacity: 0.15;
+  border-radius: 4px;
+  transition-duration: 100ms;
+  z-index: 2;
+}
+
+.react-resizable-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  bottom: 0;
+  right: 0;
+  cursor: se-resize;
+}
+
+.react-resizable-handle::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid var(--geo-border-active);
+  border-bottom: 2px solid var(--geo-border-active);
+}
+
+/* cmdk overrides */
+[cmdk-overlay] {
+  background: rgba(0, 0, 0, 0.6);
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+[cmdk-dialog] {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 51;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--geo-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--geo-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--geo-border-active);
 }
