@@ -49,3 +49,37 @@ export interface TickerSearchResult {
   market: string;
   type: string;
 }
+
+export interface AggregateBar {
+  o: number;
+  h: number;
+  l: number;
+  c: number;
+  v: number;
+  vw: number;
+  t: number;
+  n: number;
+}
+
+export interface AggregatesResponse {
+  ticker: string;
+  queryCount: number;
+  resultsCount: number;
+  adjusted: boolean;
+  results: AggregateBar[];
+  status: string;
+}
+
+export interface MoverSnapshot {
+  ticker: string;
+  todaysChange: number;
+  todaysChangePerc: number;
+  day: {
+    o: number;
+    h: number;
+    l: number;
+    c: number;
+    v: number;
+    vw: number;
+  };
+}

@@ -1,7 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  headers: async () => [
+    {
+      source: "/api/:path*",
+      headers: [
+        {
+          key: "Cache-Control",
+          value: "public, s-maxage=10, stale-while-revalidate=30",
+        },
+      ],
+    },
+  ],
 };
 
 export default nextConfig;

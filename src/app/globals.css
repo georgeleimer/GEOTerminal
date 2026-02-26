@@ -126,3 +126,13 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--geo-border-active);
 }
+
+/* Skeleton shimmer animation */
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

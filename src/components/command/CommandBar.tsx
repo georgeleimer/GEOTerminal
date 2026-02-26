@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useCallback } from "react";
 import { Command } from "cmdk";
 import { useCommandStore } from "@/stores/useCommandStore";
 import { executeCommand } from "@/lib/commands/registry";
+import { parseCommand } from "@/lib/commands/parser";
+import VoiceBadge from "./VoiceBadge";
 
 export default function CommandBar() {
   const isOpen = useCommandStore((s) => s.isOpen);
@@ -35,11 +37,33 @@ export default function CommandBar() {
     }
   }, [isOpen]);
 
+  const handleVoiceTranscript = useCallback(
+    (text: string) => {
+      setQuery(text);
+      // Auto-execute voice commands
+      setTimeout(() => executeCommand(text), 100);
+    },
+    [setQuery]
+  );
+
   if (!isOpen) return null;
 
   function handleSubmit() {
     if (!query.trim()) return;
     executeCommand(query);
+  }
+
+  function getCommandHint(q: string): string {
+    const cmd = parseCommand(q);
+    switch (cmd.type) {
+      case "ticker": return "Open quote panel";
+      case "chart": return "Open chart";
+      case "watch": return cmd.value ? "Add to watchlist" : "Open watchlist";
+      case "market": return "Market overview";
+      case "movers": return "Market movers";
+      case "crypto": return "Open crypto quote";
+      default: return "Run command";
+    }
   }
 
   return (
@@ -59,7 +83,7 @@ export default function CommandBar() {
               ref={inputRef}
               value={query}
               onValueChange={setQuery}
-              placeholder="Type a ticker symbol (e.g. AAPL)"
+              placeholder="AAPL, CHART MSFT, WATCH TSLA, MARKET, MOVERS, BTC"
               className="flex-1 bg-transparent text-geo-text-primary text-sm outline-none placeholder:text-geo-text-muted"
               onKeyDown={(e) => {
                 if (e.key === "Enter") {
@@ -71,6 +95,7 @@ export default function CommandBar() {
                 }
               }}
             />
+            <VoiceBadge onTranscript={handleVoiceTranscript} />
           </div>
           <Command.List className="max-h-64 overflow-y-auto p-2">
             {query.trim() && (
@@ -82,7 +107,7 @@ export default function CommandBar() {
                   {query.toUpperCase()}
                 </span>
                 <span className="text-geo-text-muted text-xs">
-                  Open quote panel
+                  {getCommandHint(query)}
                 </span>
               </Command.Item>
             )}
@@ -108,8 +133,18 @@ export default function CommandBar() {
                 ))}
               </Command.Group>
             )}
+            {!query.trim() && history.length === 0 && (
+              <div className="px-3 py-3 text-[10px] text-geo-text-muted space-y-1">
+                <div><span className="text-geo-text-secondary">AAPL</span> — stock quote</div>
+                <div><span className="text-geo-text-secondary">CHART AAPL</span> — candlestick chart</div>
+                <div><span className="text-geo-text-secondary">WATCH TSLA</span> — add to watchlist</div>
+                <div><span className="text-geo-text-secondary">MARKET</span> — index overview</div>
+                <div><span className="text-geo-text-secondary">MOVERS</span> — top gainers/losers</div>
+                <div><span className="text-geo-text-secondary">BTC</span> — crypto quote</div>
+              </div>
+            )}
             <Command.Empty className="px-3 py-4 text-center text-geo-text-muted text-xs">
-              Type a ticker symbol and press Enter
+              Press Enter to run command
             </Command.Empty>
           </Command.List>
         </Command>

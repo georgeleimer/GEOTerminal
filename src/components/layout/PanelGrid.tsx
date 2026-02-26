@@ -10,6 +10,10 @@ import type { Layout } from "react-grid-layout";
 import { usePanelStore } from "@/stores/usePanelStore";
 import PanelWrapper from "@/components/panels/PanelWrapper";
 import QuotePanel from "@/components/panels/QuotePanel";
+import ChartPanel from "@/components/panels/ChartPanel";
+import WatchlistPanel from "@/components/panels/WatchlistPanel";
+import MoversPanel from "@/components/panels/MoversPanel";
+import MarketOverviewPanel from "@/components/panels/MarketOverviewPanel";
 import type { PanelConfig } from "@/types/panel";
 
 export default function PanelGrid() {
@@ -48,6 +52,14 @@ export default function PanelGrid() {
     switch (panel.type) {
       case "quote":
         return <QuotePanel ticker={panel.ticker!} />;
+      case "chart":
+        return <ChartPanel ticker={panel.ticker!} />;
+      case "watchlist":
+        return <WatchlistPanel />;
+      case "movers":
+        return <MoversPanel />;
+      case "market":
+        return <MarketOverviewPanel />;
       default:
         return (
           <div className="p-2 text-geo-text-muted">Unknown panel type</div>
